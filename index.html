@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Your personal daily 100 push-ups and 100 squats challenge tracker.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="100/100 Challenge">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <title>100/100 Challenge</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101820;--panel:#1b2a36;--panel2:#223644;--line:#344957;--muted:#9db0bd;--white:#f4f8fb;--blue:#65bfff;--green:#65d9a2;--red:#ff8585;--gold:#ffd477}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#1c3040 0,var(--bg) 58%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+    .app{max-width:620px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 18px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand{font-size:22px;font-weight:900;letter-spacing:-.8px;margin-top:4px}.brand span{color:var(--blue)}.mark{width:46px;height:46px;border-radius:15px;background:#294456;display:grid;place-items:center;font-size:23px}
+    .card{background:rgba(27,42,54,.96);border:1px solid rgba(110,145,165,.15);border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 12px 32px #0002}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-head h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:34px;font-weight:850;letter-spacing:-1px;margin:9px 0}.big small{font-size:15px;color:var(--muted);font-weight:600}.bar{height:9px;background:#354957;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;width:0;border-radius:99px;transition:width .2s}.overall>i{background:var(--green)}.push>i{background:var(--blue)}.squat>i{background:var(--green)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exercise{padding:16px;border-radius:18px;background:#172530;border:1px solid #314553}.exercise-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.7px;color:var(--muted)}.exercise-icon{font-size:20px}.count{font-size:29px;font-weight:850;margin:9px 0}.count small{font-size:13px;color:var(--muted)}.remaining{font-size:12px;color:var(--muted);margin:8px 0 12px}.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:12px;padding:12px 14px;color:#07131b;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}.btn:active{transform:scale(.98)}.btn-blue{background:var(--blue);flex:1}.btn-green{background:var(--green);flex:1}.btn-ghost{background:#304654;color:var(--white)}.btn-danger{background:#512e36;color:#ffd9dc}.btn:disabled{opacity:.35;cursor:not-allowed}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;background:#14232e;border-radius:13px;padding:4px;gap:4px}.tab{border:0;border-radius:10px;background:transparent;color:var(--muted);padding:11px;font-weight:750}.tab.active{background:#365164;color:white}.field{display:flex;gap:9px;align-items:center;margin-top:10px}.field label{flex:1;color:var(--muted);font-size:13px}.field input{width:92px;background:#101d27;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;font-size:16px;text-align:center}.field button{min-width:94px}.notice{padding:13px 14px;border-radius:14px;background:#183c32;color:#c7f3df;margin-top:13px;font-size:13px;line-height:1.45}.notice.warn{background:#3b3422;color:#ffe8b2}.pill{font-size:11px;padding:6px 9px;border-radius:99px;background:#294456;color:#cceaff;font-weight:800}.history-list{display:grid;gap:8px;margin-top:12px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#152530;border-radius:12px;font-size:13px}.history-row strong{display:block}.history-row span{color:var(--muted);font-size:12px}.bottom-actions{display:flex;gap:8px;flex-wrap:wrap}.bottom-actions button{flex:1}.footer{text-align:center;color:#718896;font-size:11px;padding:14px 5px 5px;line-height:1.5}.hidden{display:none!important}
+    @media(max-width:370px){body{padding-left:11px;padding-right:11px}.card{padding:14px}.count{font-size:25px}.btn{padding:11px 9px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top"><div><div class="eyebrow">YOUR DAILY FITNESS TRACKER</div><div class="brand">100<span>/</span>100 CHALLENGE</div></div><div class="mark">💪</div></header>
+    <section class="card">
+      <div class="section-head"><h2>TODAY'S PROGRESS</h2><span id="status" class="pill">IN PROGRESS</span></div>
+      <div class="big"><span id="total">0</span><small> / 200 reps</small></div>
+      <div class="bar overall"><i id="overallBar"></i></div>
+      <div class="section-head" style="margin-top:9px"><span class="muted small" id="dateLabel">Today</span><span class="muted small" id="percent">0% complete</span></div>
+    </section>
+    <section class="stats">
+      <article class="exercise"><div class="exercise-top"><span>PUSH-UPS</span><span class="exercise-icon">🔹</span></div><div class="count"><span id="pushCount">0</span><small> / 100</small></div><div class="bar push"><i id="pushBar"></i></div><div class="remaining" id="pushRemaining">100 remaining</div><div class="actions"><button class="btn btn-ghost" id="pushMinus" aria-label="Remove one push-up">−1</button><button class="btn btn-blue" id="pushPlus">+1</button></div></article>
+      <article class="exercise"><div class="exercise-top"><span>SQUATS</span><span class="exercise-icon">🟢</span></div><div class="count"><span id="squatCount">0</span><small> / 100</small></div><div class="bar squat"><i id="squatBar"></i></div><div class="remaining" id="squatRemaining">100 remaining</div><div class="actions"><button class="btn btn-ghost" id="squatMinus" aria-label="Remove one squat">−1</button><button class="btn btn-green" id="squatPlus">+1</button></div></article>
+    </section>
+    <section class="card">
+      <div class="section-head"><h2>LOG YOUR WORKOUT</h2><span class="muted small">Choose a method</span></div>
+      <div class="tabs" style="margin-top:13px"><button class="tab active" data-mode="counter">Quick counter</button><button class="tab" data-mode="sets">Log sets</button></div>
+      <div id="counterHelp" class="muted small" style="margin-top:12px;line-height:1.5">Use the +1 buttons above after each repetition. Your totals save automatically on this device.</div>
+      <div id="setForm" class="hidden" style="margin-top:12px">
+        <div class="field"><label for="pushSet">Push-ups in this set</label><input id="pushSet" type="number" min="1" max="500" value="20" inputmode="numeric"><button class="btn btn-blue" id="addPushSet">Add set</button></div>
+        <div class="field"><label for="squatSet">Squats in this set</label><input id="squatSet" type="number" min="1" max="500" value="20" inputmode="numeric"><button class="btn btn-green" id="addSquatSet">Add set</button></div>
+        <p class="muted small">Enter only the repetitions you've completed. Set entries are added to today's totals.</p>
+      </div>
+      <div id="completeNotice" class="notice hidden"><strong>🏆 DAILY TARGET ACHIEVED!</strong><br>You've reached 100 push-ups and 100 squats. Your completed day is saved automatically. Take time to recover.</div>
+    </section>
+    <section class="card">
+      <div class="section-head"><h2>YOUR CONSISTENCY</h2><span class="pill">AUTO-SAVED</span></div>
+      <div class="stats" style="margin-top:13px">
+        <div><div class="muted small">CURRENT STREAK</div><div class="big" style="font-size:27px" id="streak">0 🔥</div></div>
+        <div><div class="muted small">BEST STREAK</div><div class="big" style="font-size:27px" id="bestStreak">0 🏆</div></div>
+        <div><div class="muted small">TOTAL PUSH-UPS</div><div class="big" style="font-size:24px" id="allPush">0</div></div>
+        <div><div class="muted small">TOTAL SQUATS</div><div class="big" style="font-size:24px" id="allSquat">0</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-head"><h2>WORKOUT HISTORY</h2><span class="muted small" id="historyCount">0 saved days</span></div>
+      <div id="historyList" class="history-list"><p class="muted small">Your completed days will appear here.</p></div>
+    </section>
+    <section class="card">
+      <h2 style="font-size:15px;margin:0 0 12px">SETTINGS</h2>
+      <div class="bottom-actions"><button class="btn btn-ghost" id="exportBtn">Export my data</button><button class="btn btn-ghost" id="installBtn">Install app</button><button class="btn btn-danger" id="resetBtn">Reset today's counts</button></div>
+      <p class="muted small" style="line-height:1.5;margin-bottom:0">Your records are stored locally on this device. Export a backup occasionally, especially before changing or clearing your browser.</p>
+    </section>
+    <div class="footer">100/100 CHALLENGE · Built for consistency, not perfection.<br>Progress is stored on this device and is not synced to iCloud or other devices.</div>
+  </main>
+<script>
+(()=>{
+  const KEY='challenge100-v2';
+  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const fresh=()=>({days:{}});
+  let data;
+  try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}
+  if(!data.days)data=fresh();
+  let dayKey=today();
+  if(!data.days[dayKey])data.days[dayKey]={push:0,squat:0,sets:[]};
+  const day=()=>data.days[dayKey];
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Could not save data. Please check available storage on your device.')}};
+  const $=id=>document.getElementById(id);
+  const fmtDate=k=>new Date(k+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  const completed=rec=>rec.push>=100&&rec.squat>=100;
+  function streaks(){
+    const keys=Object.keys(data.days).filter(k=>completed(data.days[k])).sort();let best=0,run=0,prev=null;
+    for(const k of keys){const dt=new Date(k+'T12:00:00');const diff=prev?(dt-new Date(prev+'T12:00:00'))/86400000:0;run=prev&&diff===1?run+1:1;best=Math.max(best,run);prev=k}
+    let current=0;let cursor=new Date(dayKey+'T12:00:00');let k=dayKey;
+    if(!completed(data.days[k]))cursor.setDate(cursor.getDate()-1);
+    while(true){k=`${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}-${String(cursor.getDate()).padStart(2,'0')}`;if(!data.days[k]||!completed(data.days[k]))break;current++;cursor.setDate(cursor.getDate()-1)}
+    return{current,best};
+  }
+  function render(){
+    const d=day(),p=d.push,s=d.squat,total=p+s,pct=Math.min(100,Math.round(total/2));
+    $('total').textContent=total;$('pushCount').textContent=p;$('squatCount').textContent=s;
+    $('percent').textContent=pct+'% complete';$('overallBar').style.width=pct+'%';$('pushBar').style.width=Math.min(100,p)+'%';$('squatBar').style.width=Math.min(100,s)+'%';
+    $('pushRemaining').textContent=Math.max(0,100-p)+' remaining';$('squatRemaining').textContent=Math.max(0,100-s)+' remaining';
+    $('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+    const done=completed(d);$('status').textContent=done?'COMPLETED':'IN PROGRESS';$('status').style.background=done?'#20523f':'#294456';$('completeNotice').classList.toggle('hidden',!done);
+    const st=streaks();$('streak').textContent=st.current+' 🔥';$('bestStreak').textContent=st.best+' 🏆';
+    const records=Object.entries(data.days).sort((a,b)=>a[0].localeCompare(b[0]));let ap=0,as=0;for(const [,r] of records){ap+=r.push;as+=r.squat}
+    $('allPush').textContent=ap.toLocaleString();$('allSquat').textContent=as.toLocaleString();
+    const doneDays=records.filter(([,r])=>completed(r));$('historyCount').textContent=doneDays.length+' completed days';
+    $('historyList').innerHTML=doneDays.length?doneDays.slice().reverse().slice(0,30).map(([k,r])=>`<div class="history-row"><div><strong>${fmtDate(k)}</strong><span>Daily target achieved</span></div><div style="text-align:right"><strong>${r.push} push-ups</strong><span>${r.squat} squats</span></div></div>`).join(''):'<p class="muted small">Your completed days will appear here. Daily progress is still saved even if you have not reached both targets.</p>';
+    $('pushMinus').disabled=p<=0;$('squatMinus').disabled=s<=0;
+  }
+  function change(which,n){day()[which]=Math.max(0,day()[which]+n);save();render()}
+  $('pushPlus').onclick=()=>change('push',1);$('pushMinus').onclick=()=>change('push',-1);$('squatPlus').onclick=()=>change('squat',1);$('squatMinus').onclick=()=>change('squat',-1);
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));const sets=b.dataset.mode==='sets';$('setForm').classList.toggle('hidden',!sets);$('counterHelp').classList.toggle('hidden',sets)});
+  function addSet(which,input){const n=Number($(input).value);if(!Number.isInteger(n)||n<1||n>500){alert('Enter a whole number between 1 and 500.');return}change(which,n);day().sets.push({type:which,reps:n,time:new Date().toISOString()});save()}
+  $('addPushSet').onclick=()=>addSet('push','pushSet');$('addSquatSet').onclick=()=>addSet('squat','squatSet');
+  $('resetBtn').onclick=()=>{if(confirm('Reset today’s push-up and squat counts? Your previous completed days will remain saved.')){data.days[dayKey]={push:0,squat:0,sets:[]};save();render()}};
+  $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='100-100-challenge-backup.json';a.click();URL.revokeObjectURL(url)};
+  let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+  $('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){alert('On iPhone: open this website in Safari, tap Share, choose Add to Home Screen, then tap Add.')}else{alert('Use your browser menu and choose Install app or Add to Home Screen.')}};
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  // Roll over to a fresh daily entry when the calendar date changes; keep all prior days.
+  function checkNewDay(){const current=today();if(current!==dayKey){dayKey=current;if(!data.days[dayKey])data.days[dayKey]={push:0,squat:0,sets:[]};save();render()}}
+  window.addEventListener('focus',checkNewDay);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewDay()});
+  save();render();
+})();
+</script>
+</body>
+</html>
